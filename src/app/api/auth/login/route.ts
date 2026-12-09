@@ -3,7 +3,6 @@ import connectDB from '@/lib/mongodb';
 import User from '@/models/User';
 import { verifyPassword, createSessionToken, setSessionCookie } from '@/lib/auth';
 import { getActiveSessionVersion } from '@/lib/authSession';
-import { seedAdminUser } from '@/lib/seedAdmin';
 import { normalizeUserBrands } from '@/lib/brands/dashboard';
 
 export async function POST(request: NextRequest) {
@@ -15,9 +14,6 @@ export async function POST(request: NextRequest) {
     }
 
     await connectDB();
-
-    // Auto-seed admin user if not exists
-    await seedAdminUser();
 
     const user = await User.findOne({ email: String(email).trim().toLowerCase() });
     if (!user) {
