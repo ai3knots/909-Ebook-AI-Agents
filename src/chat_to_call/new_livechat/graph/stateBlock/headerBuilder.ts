@@ -82,7 +82,7 @@ function buildCallAndInactivityLines(s: SessionStateAnalysis, activeDisplayPhone
   }
   if (s.lastAiWasInactivityCheck) {
     return [
-      '- INACTIVITY RE-ENGAGEMENT DIRECTIVE: The visitor just replied to "Are we connected?".',
+      '- INACTIVITY RE-ENGAGEMENT DIRECTIVE: The visitor just replied to our "are you still there?" nudge.',
       '  STRICT BAN: DO NOT repeat "What is your book about, or what genre are you working on?" if that was already asked!',
       '  - If genre was already asked: "Awesome, glad you\'re here! Are you working on fiction, nonfiction, a children\'s book, or something else?"',
       '  - If they just said "hello": "Hey there! Ready to dive into your book? Tell me a little about what you\'re working on!"',

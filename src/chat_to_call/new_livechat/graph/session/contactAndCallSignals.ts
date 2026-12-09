@@ -71,7 +71,8 @@ export function analyzeContactAndCallSignals(
       lastAIText
     );
 
-  const lastAiWasInactivityCheck = /\bare we (?:still )?connected\b/i.test(lastAIText);
+  const lastAiWasInactivityCheck =
+    /\b(?:are we (?:still )?connected|are you still there|still with me)\b/i.test(lastAIText);
 
   const userLeavingOrDeparting =
     /\b(have to leave|has to leave|wife is waiting|husband is waiting|in a meeting|gotta (?:go|run)|need to run|talk tomorrow|pick this up tomorrow|contact me there|reach out tomorrow|closing (?:the )?phone|leaving now|heading out|i'?ll think about it|i will think|let me think|i will (?:visit|check)|i'?ll get back to you|i'?ll (?:visit|check(?: out)?) (?:your |the )?(?:web)?site|visit your website)\b/i.test(

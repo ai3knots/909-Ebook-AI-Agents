@@ -18,28 +18,30 @@ export interface LiveChatSequenceConfig {
 }
 
 export const DEFAULT_LIVE_CHAT_SEQUENCE_CONFIG: LiveChatSequenceConfig = {
+  // Studio opening: two short bubbles, then one nudge if the visitor stays silent.
+  // Message 2 goes out 6s after message 1 and Message 3 30s after Message 2. All three wait
+  // while the visitor is typing and are skipped once the visitor has replied.
   firstMessage: {
     enabled: true,
     delaySeconds: 0,
-    text: 'Hi, this is {advisorName}, here to answer every query about your book! Are you a published author or a first-time author?',
-    options: ['Published Author', 'First-Time Author'],
+    text: 'Hi, this is {advisorName}, Sr. Publishing Consultant, here to assist you. How are you doing today?',
+    options: [],
   },
   secondMessage: {
     enabled: true,
-    delaySeconds: 40,
-    text: 'Are we connected?',
+    delaySeconds: 6,
+    text: 'Are you looking to get your book published?',
     options: [],
   },
   thirdMessage: {
     enabled: true,
-    delaySeconds: 4,
-    text: 'It seems like you are multi tasking, Would you rather like to schedule a call, or speak over the phone right now?',
-    options: ['Schedule a Call', 'Speak Over the Phone Now'],
+    delaySeconds: 30,
+    text: 'Are you still there? Happy to answer any question about your book.',
+    options: [],
   },
   interactedDelaySeconds: 20,
-  postInteractionInactivitySeconds: 120,
-  postInteractionCheckInText:
-    "No rush at all. If it's easier, I can give you a quick call and explain everything in 2 minutes. What's the best number to reach you?",
+  postInteractionInactivitySeconds: 30,
+  postInteractionCheckInText: 'Still with me? Feel free to ask me anything about your book.',
   maxSilenceCheckIns: DEFAULT_MAX_SILENCE_CHECKINS,
 };
 

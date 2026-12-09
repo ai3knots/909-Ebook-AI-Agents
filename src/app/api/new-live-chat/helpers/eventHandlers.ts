@@ -124,9 +124,7 @@ async function handleRecordInitialGreeting(ctx: LiveChatEventDispatchContext) {
   await connectDB();
   const clientIp = extractClientIp(ctx.request);
   const greetingContent = greeting.content || greeting.text || '';
-  const greetingOptions = Array.isArray(greeting.options)
-    ? greeting.options
-    : ['Published Author', 'First-Time Author'];
+  const greetingOptions = Array.isArray(greeting.options) ? greeting.options : [];
 
   const initialTurn: any = {
     mid: greeting.id || `intro_${Date.now()}_1`,
