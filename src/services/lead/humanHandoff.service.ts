@@ -1,5 +1,6 @@
 import { createSystemNotification } from '@/lib/notifications';
 import { getBrand, type BrandKey } from '@/lib/brands';
+import { sendPushToBrand } from '@/services/push/webPush.service';
 
 /**
  * Human call-back hand-off for lead-only brands: the live chat captured a lead and a person
@@ -36,16 +37,27 @@ function buildHandoffMessage(lead: HumanHandoffLead, withPhone: boolean): string
 export async function notifyHumanCallbackLead(lead: HumanHandoffLead): Promise<void> {
   const withPhone = hasRealPhone(lead.phone);
   const brand = getBrand(lead.brand);
-  await createSystemNotification({
+  const title = `${brand.company.badge}: new live chat lead - ${withPhone ? 'call back' : 'email only so far'}`;
+  const message = buildHandoffMessage(lead, withPhone);
+  const { created } = await createSystemNotification({
     type: 'system',
     severity: withPhone ? 'success' : 'info',
-    title: `${brand.company.badge}: new live chat lead - ${withPhone ? 'call back' : 'email only so far'}`,
-    message: buildHandoffMessage(lead, withPhone),
+    title,
+    message,
     leadId: lead.leadId,
     chatId: lead.chatSessionId,
     linkUrl: `/leads/${lead.leadId}`,
     brand: brand.key,
     metadata: { handoff: 'human_callback', preferredTime: lead.preferredTime || null },
     dedupeKey: `human_handoff:${lead.leadId}:${withPhone ? 'phone' : 'contact'}`,
+  });
+  if (!created) return;
+  await sendPushToBrand(brand.key, {
+    title,
+    body: message,
+    url: `/leads/${lead.leadId}`,
+    tag: `lead_${lead.leadId}`,
+    renotify: true,
+    icon: brand.company.logoUrl,
   });
 }

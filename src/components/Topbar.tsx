@@ -6,6 +6,7 @@ import { LogOut, Menu, KeyRound } from "lucide-react";
 import toast from "react-hot-toast";
 import AgentSwitcher from "./AgentSwitcher";
 import NotificationBell from "./NotificationBell";
+import PushNotificationToggle from "./PushNotificationToggle";
 
 export default function Topbar({
   agents = [],
@@ -70,6 +71,7 @@ export default function Topbar({
           <AgentSwitcher agents={agents} currentAgentId={currentAgentId} initialAgentName={currentAgentName} />
         )}
 
+        <PushNotificationToggle />
         <NotificationBell />
 
         <div className="inline-flex items-center gap-1.5 px-2 sm:px-3.5 py-1 sm:py-1.5 bg-emerald-50 text-emerald-600 border border-emerald-500/20 rounded-full text-[11px] sm:text-sm font-bold shadow-xs">

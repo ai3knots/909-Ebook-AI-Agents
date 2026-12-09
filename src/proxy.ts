@@ -20,6 +20,7 @@ const AUTH_SECRET = process.env.AUTH_SECRET || 'crm-voice-agent-auth-secret-key-
 const WIDGET_AND_WEBHOOK_PREFIXES = [
   '/embed',
   '/widget.js',
+  '/sw.js',
   '/widget-controller.js',
   '/widget-controller-preview.html',
   '/api/widget-controller',
