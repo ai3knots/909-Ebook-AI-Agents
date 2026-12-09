@@ -1,4 +1,4 @@
-import webpush from 'web-push';
+import { setVapidDetails, sendNotification } from 'web-push';
 import connectDB from '@/lib/mongodb';
 import PushSubscriptionModel from '@/models/PushSubscription';
 import type { BrandKey } from '@/lib/brands';
@@ -34,7 +34,7 @@ function setUpVapid(): boolean {
     return false;
   }
   const subject = process.env.VAPID_SUBJECT?.trim() || process.env.NEXT_PUBLIC_APP_URL?.trim() || 'https://localhost';
-  webpush.setVapidDetails(subject, publicKey, privateKey);
+  setVapidDetails(subject, publicKey, privateKey);
   vapidReady = true;
   return true;
 }
@@ -51,7 +51,7 @@ type StoredSubscription = { endpoint: string; keys: { p256dh: string; auth: stri
 
 async function sendOne(sub: StoredSubscription, body: string): Promise<string | null> {
   try {
-    await webpush.sendNotification(sub, body, { TTL: PUSH_TTL_SECONDS, urgency: 'high' });
+    await sendNotification(sub, body, { TTL: PUSH_TTL_SECONDS, urgency: 'high' });
     return null;
   } catch (err: unknown) {
     const status = (err as { statusCode?: number })?.statusCode;
