@@ -55,6 +55,7 @@ export default function AppLayoutClient({
           currentAgentName={currentAgentName}
           onToggleMobileMenu={() => setMobileSidebarOpen((prev) => !prev)}
           showAgentSwitcher={getBrand(workspace.active).capabilities.aiOutboundCall}
+          defaultTitle={getBrand(workspace.active).company.displayName}
         />
 
         <main className="p-3 sm:p-6 lg:p-8 pb-28 md:pb-8 max-w-[1300px] w-full mx-auto">{children}</main>

@@ -68,6 +68,10 @@ export interface BrandCompany {
   /** Work samples link the chat shares when a visitor asks for proof. */
   portfolioUrl: string;
   logoUrl?: string;
+  /** Browser tab icon (small square image). Brands without one keep the 3Knots icon. */
+  faviconUrl?: string;
+  /** Home-screen icon for phones (180x180). */
+  appleIconUrl?: string;
 }
 
 /**

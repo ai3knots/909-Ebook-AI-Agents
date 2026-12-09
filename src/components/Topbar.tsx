@@ -14,6 +14,7 @@ export default function Topbar({
   currentAgentName = "",
   onToggleMobileMenu,
   showAgentSwitcher = true,
+  defaultTitle = "3knots Digital AI",
 }: {
   agents?: any[];
   currentAgentId?: string;
@@ -21,11 +22,13 @@ export default function Topbar({
   onToggleMobileMenu?: () => void;
   /** Hidden in workspaces whose brand has no AI voice agent. */
   showAgentSwitcher?: boolean;
+  /** Page title for pages without a specific one (the workspace brand name). */
+  defaultTitle?: string;
 }) {
   const pathname = usePathname();
   const router = useRouter();
 
-  let pageTitle = "3knots Digital AI";
+  let pageTitle = defaultTitle;
   if (pathname === "/leads") pageTitle = "All Leads";
   if (pathname === "/signup-leads") pageTitle = "Sign Up Leads";
   if (pathname === "/leads/create") pageTitle = "Create Lead";

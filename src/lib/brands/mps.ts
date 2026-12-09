@@ -21,6 +21,8 @@ export const MPS_BRAND = {
     // No dedicated portfolio page yet; the homepage shows the book showcase.
     portfolioUrl: 'https://marketingandpublishingstudiollc.com/',
     logoUrl: 'https://marketingandpublishingstudiollc.com/assets/images/logo.webp',
+    faviconUrl: 'https://marketingandpublishingstudiollc.com/assets/images/favicon-32.png',
+    appleIconUrl: 'https://marketingandpublishingstudiollc.com/assets/images/apple-touch-icon.png',
   },
   domains: ['marketingandpublishingstudiollc.com'],
   colors: {

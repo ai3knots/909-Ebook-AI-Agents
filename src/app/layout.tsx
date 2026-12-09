@@ -11,18 +11,25 @@ import { dashboardThemeVars } from "@/lib/brands/dashboardTheme";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata: Metadata = {
-  title: "3Knots Digital | Ebook Agent",
-  description: "Manage leads and outbound AI voice calls",
-  icons: {
-    icon: [
-      { url: "/3knots-icon.png", type: "image/png" },
-      { url: "/favicon.ico", sizes: "any" },
-    ],
-    shortcut: "/3knots-icon.png",
-    apple: "/3knots-icon.png",
-  },
-};
+/** Tab title and icon follow the workspace brand; brands without an icon keep the 3Knots one. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { company } = getBrand((await getActiveBrandContext()).active);
+  const faviconUrl = company.faviconUrl;
+  return {
+    title: `${company.displayName} | Dashboard`,
+    description: "Manage leads and live chats",
+    icons: {
+      icon: faviconUrl
+        ? [{ url: faviconUrl, type: "image/png" }]
+        : [
+            { url: "/3knots-icon.png", type: "image/png" },
+            { url: "/favicon.ico", sizes: "any" },
+          ],
+      shortcut: faviconUrl || "/3knots-icon.png",
+      apple: company.appleIconUrl || faviconUrl || "/3knots-icon.png",
+    },
+  };
+}
 
 export default async function RootLayout({
   children,

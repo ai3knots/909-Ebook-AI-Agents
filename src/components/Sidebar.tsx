@@ -322,7 +322,7 @@ export default function Sidebar({
         <div className="p-4 border-t border-slate-800/80 bg-slate-950/40 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">3Knots AI Engine</span>
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{getBrand(workspace.active).company.badge} Dashboard</span>
           </div>
           <span className="text-[10px] text-amber-400/80 font-mono">v2.4</span>
         </div>
