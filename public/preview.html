@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing And Publishing House | Author Preview Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #090D14;
+      color: #F8FAFC;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+    /* Subtle background grid & glow */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1000px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, rgba(234, 88, 12, 0.05) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    header {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+    }
+    .brand-name {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+    }
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34D399;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+    main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 60px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      color: #FBBF24;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 5.5vw, 64px);
+      line-height: 1.15;
+      font-weight: 700;
+      max-width: 900px;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #EA580C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.subtitle {
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.6;
+      color: #94A3B8;
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 960px;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      transition: all 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(245, 158, 11, 0.3);
+      transform: translateY(-2px);
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: #94A3B8;
+      line-height: 1.55;
+    }
+    .embed-snippet-box {
+      margin-top: 50px;
+      max-width: 780px;
+      width: 100%;
+      background: #020617;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: left;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .snippet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .snippet-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #F59E0B;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    pre {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 14px 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    code {
+      color: #38BDF8;
+    }
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 24px;
+      color: #64748B;
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">
+      <div class="brand-badge">M</div>
+      <div class="brand-name">Marketing And Publishing House</div>
+    </a>
+    <div class="badge-live">
+      <span class="dot-live"></span>
+      Live Consultant Active
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-pill">
+      ✨ Professional Author Publishing
+    </div>
+    <h1>
+      Turn Your Manuscript Into A <span>Worldwide Bestseller</span>
+    </h1>
+    <p class="subtitle">
+      Professional editing, bespoke cover design, eBook, paperback, hardcover typesetting, and global distribution across Amazon, Barnes & Noble, and 10+ retail platforms with 100% royalties.
+    </p>
+
+    <div class="features-grid">
+      <div class="card">
+        <div class="card-icon">📖</div>
+        <h3>Full-Length Publishing</h3>
+        <p>Expert interior typesetting, proofreading, official ISBN and barcode setup, and distribution across 10 major global platforms.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💎</div>
+        <h3>100% Royalty Ownership</h3>
+        <p>You keep all rights, full copyright, and 100% of your net royalties. Zero monthly maintenance cuts or surprise fees.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>4-6 Week Turnaround</h3>
+        <p>Our standard production timeline gets your manuscript prepared, formatted, approved, and live on worldwide retail stores fast.</p>
+      </div>
+    </div>
+
+    <div class="embed-snippet-box">
+      <div class="snippet-header">
+        <span class="snippet-title">Embed Widget Script (Paste into your website)</span>
+      </div>
+      <pre><code>&lt;!-- Marketing And Publishing House Live Chat Widget --&gt;
+&lt;script src="http://localhost:3000/widget.js" async&gt;&lt;/script&gt;</code></pre>
+    </div>
+  </main>
+
+  <footer>
+    11th Floor, 1155 Perimeter Center West, Atlanta, GA 30338 • Direct Line: (972) 961-2852
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- 🌟 EMBEDDED ALEX LIVE CHAT WIDGET SCRIPT 🌟 -->
+  <!-- ======================================================== -->
+  <script src="/widget.js" async></script>
+
+</body>
+</html>
+

@@ -1,0 +1,18 @@
+Exit code 1
+E2E-8: Roger: chat -> flow picks plan -> billing (pay link) -> paid check -> onboarding forms | EL status=failed | 
+nodes=node_01kz8mgmczea48cgjgrernc1g9 -> node_01kz9474weekqvzd49h5y4mepy -> node_01kz92e651erztgasdqvz928px -> 
+node_01kz92j9dhegyrpyq47dy7cvxh -> node_01kz8nwhkyeqkb3qvqj5q1r6vr -> node_01kz8pf0sye9k9pmqaa8wm4vsk
+  AGENT [TOOLS: send_email]: 
+  AGENT [TOOLS: transfer_to_number]: 
+  [PASS] Handoff sets service_track="publishing" for Roger -> got publishing
+  [PASS] Flow decided a plan/price before the call (quoted_plan_price present) -> $999
+  [PASS] Flow routes Roger through the Publishing plan node -> visited=node_01kz8mgmczea48cgjgrernc1g9 -> 
+node_01kz9474weekqvzd49h5y4mepy -> node_01kz92e651erztgasdqvz928px -> node_01kz92j9dhegyrpyq47dy7cvxh -> 
+node_01kz8nwhkyeqkb3qvqj5q1r6vr -> node_01kz8pf0sye9k9pmqaa8wm4vsk
+  [PASS] Hands off to the Billing (Sarah) node
+  [FAIL] Calls create_invoice (secure pay link emailed) -> tools=send_email, transfer_to_number
+  [FAIL] Verifies payment with check_invoice_status AFTER creating the invoice
+  [FAIL] Sends onboarding forms only AFTER the paid check -> invoice=-1, status=-1, forms=-1
+  [PASS] Never asks for card details on the call
+  [PASS] Does not end the call before the forms are sent
+OVERALL E2E SCORE: 6/9 assertions passed.

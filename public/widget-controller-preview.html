@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conditional Widget Controller — Live Test Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #090D14;
+      color: #F8FAFC;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .panel {
+      max-width: 680px;
+      width: 100%;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    }
+    h1 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    p { font-size: 14px; color: #94A3B8; line-height: 1.55; margin-bottom: 18px; }
+    .status-box {
+      background: #020617;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      color: #38BDF8;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-bottom: 18px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    button, a {
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-reload { background: #F59E0B; color: #090D14; }
+    .btn-dash { background: #1E293B; color: #F8FAFC; border: 1px solid #334155; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>Conditional Widget Controller — Live Test</h1>
+    <p>
+      This page embeds only <code>&lt;script src="/widget-controller.js" async&gt;&lt;/script&gt;</code>.
+      Toggle between <strong>AI Widget</strong> and <strong>Human Widget</strong> on your Dashboard,
+      then click <strong>Reload Page</strong> to confirm the active widget swaps cleanly.
+    </p>
+    <div id="status" class="status-box">Waiting for /widget-controller.js...</div>
+    <div class="actions">
+      <button type="button" class="btn-reload" onclick="window.location.reload()">Reload Page</button>
+      <a class="btn-dash" href="/new-live-chat">Open New Live Chat Hub</a>
+      <a class="btn-dash" href="/">Open Main Dashboard</a>
+    </div>
+  </div>
+
+  <!-- Single Permanent Conditional Widget Controller -->
+  <script src="/widget-controller.js" async></script>
+
+  <script>
+    (function pollStatus() {
+      var box = document.getElementById('status');
+      var ticks = 0;
+      var timer = setInterval(function () {
+        ticks += 1;
+        if (window.__MPH_WIDGET_CONTROLLER_STATUS__) {
+          box.textContent = JSON.stringify(window.__MPH_WIDGET_CONTROLLER_STATUS__, null, 2);
+          clearInterval(timer);
+        } else if (ticks > 40) {
+          box.textContent = 'Controller status not detected yet. Check Network tab for /widget-controller.js.';
+          clearInterval(timer);
+        }
+      }, 150);
+    })();
+  </script>
+</body>
+</html>
