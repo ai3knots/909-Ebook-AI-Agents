@@ -168,10 +168,10 @@ export default function Sidebar({
   ];
   const links = allLinks.filter((link) => isNavLinkVisible(link.href, workspace.active));
   const showAgentSettings = isRouteAllowedForBrand("/agent/settings", workspace.active);
-  // Brands with their own logo show it; the default workspace keeps the 3Knots logo.
+  // Brands with their own logo show it; brands without one keep the 3Knots logo.
   const workspaceCompany = getBrand(workspace.active).company;
   const workspaceLogo =
-    workspace.active !== DEFAULT_BRAND && "logoUrl" in workspaceCompany && workspaceCompany.logoUrl
+    "logoUrl" in workspaceCompany && workspaceCompany.logoUrl
       ? { src: workspaceCompany.logoUrl, alt: workspaceCompany.legalName }
       : null;
 

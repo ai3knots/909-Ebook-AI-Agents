@@ -3,7 +3,7 @@ import { ALL_BRANDS, DEFAULT_BRAND, toBrandKey, type BrandCapabilities, type Bra
 /**
  * Mongo filter that scopes a query to one brand.
  * The default brand also matches legacy documents that have no `brand` field
- * (`null` matches a missing field), so MPH data stays visible before and after the backfill.
+ * (`null` matches a missing field).
  */
 export function brandFilter(brand: BrandKey | string | null | undefined): Record<string, unknown> {
   const key = toBrandKey(brand);

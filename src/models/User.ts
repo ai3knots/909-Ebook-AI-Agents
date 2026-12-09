@@ -8,7 +8,7 @@ export interface IUser extends Document {
   salt: string;
   role: string;
   name?: string;
-  /** Brand workspaces this user can open. Missing on legacy users = ['mph']. */
+  /** Brand workspaces this user can open. Missing = [default brand] (mps in this project). */
   brands?: BrandKey[];
   createdAt: Date;
   updatedAt: Date;

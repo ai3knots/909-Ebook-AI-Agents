@@ -26,7 +26,7 @@ export interface IEmailMessage extends Document {
   inReplyTo?: string;
   references?: string[];
   leadId?: mongoose.Types.ObjectId;
-  /** Brand mailbox the message belongs to. Missing = 'mph'. */
+  /** Brand mailbox the message belongs to. Missing = default brand (mps in this project). */
   brand?: BrandKey;
   direction: EmailDirection;
   status: EmailStatus;

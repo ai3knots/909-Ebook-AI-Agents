@@ -134,7 +134,7 @@ export async function GET(request: Request) {
 
 /**
  * True when a session's events belong on this workspace's dashboard. Sessions with no chat on
- * record yet count as the default brand (MPH), which is how the dashboard behaved before.
+ * record yet count as the default brand.
  */
 async function isEventInWorkspace(sessionId: string, workspace: BrandKey): Promise<boolean> {
   try {

@@ -52,7 +52,7 @@ export interface IChatLog extends Document {
   elevenlabsConversationId?: string;
   senderPsid?: string;
   platform?: 'web' | 'messenger' | 'instagram';
-  /** Brand (website) the chat came from; stamped once at creation. Missing = 'mph'. */
+  /** Brand (website) the chat came from; stamped once at creation. Missing = default brand (mps in this project). */
   brand?: BrandKey;
   messages?: IChatMessage[];
   chatStatus: string;

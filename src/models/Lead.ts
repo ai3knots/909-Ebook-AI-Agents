@@ -169,7 +169,7 @@ export interface ILead extends Document {
   profilePic?: string;
   socialUsername?: string;
   leadSource?: string;
-  /** Brand (website) the lead came from. Missing on legacy docs = 'mph'. */
+  /** Brand (website) the lead came from. Missing on legacy docs = default brand (mps in this project). */
   brand?: BrandKey;
   handoff?: ILeadHandoff;
   ppcOrigin?: 'human_ppc' | 'bot_ppc' | 'unknown';

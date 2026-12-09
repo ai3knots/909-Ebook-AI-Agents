@@ -36,8 +36,8 @@ function sessionPageUrls(chat: any): string[] {
 }
 
 /**
- * Whether a session should appear in the brand's dashboards. The default brand (MPH) keeps every
- * session it owns (it has several historic hosts); other brands only show visitors who were on
+ * Whether a session should appear in the brand's dashboards. The default brand keeps every
+ * session it owns; other brands only show visitors who were on
  * their own website or preview page.
  */
 export function isSessionOnBrandSite(chat: any, brand: BrandKey): boolean {

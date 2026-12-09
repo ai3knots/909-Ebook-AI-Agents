@@ -9,7 +9,8 @@ import { BRAND_KEYS, type BrandConfig, type BrandKey } from './types';
 export * from './types';
 export { MPH_BRAND, MPS_BRAND };
 
-export const DEFAULT_BRAND: BrandKey = 'mph';
+/** This project is the Studio fork: anything without a brand is Studio's. */
+export const DEFAULT_BRAND: BrandKey = 'mps';
 
 const REGISTRY: Record<BrandKey, BrandConfig> = {
   mph: MPH_BRAND,
