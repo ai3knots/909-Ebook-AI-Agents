@@ -10,15 +10,15 @@
  */
 export const LIVE_CHAT_ADVISOR = {
   persona: 'alex',
-  name: 'Alex',
-  initial: 'A',
+  name: 'Michael',
+  initial: 'M',
   roleTitle: 'Author Relations Consultant',
   seniorTitle: 'Senior Publishing Consultant',
-  companyName: 'Marketing And Publishing House LLC',
-  companyShortName: 'MPH',
+  companyName: 'Marketing And Publishing Studio LLC',
+  companyShortName: 'MPS',
   avatarUrl:
     'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80',
-  widgetAvatarSrc: '/Alex-Image.jpg',
+  widgetAvatarSrc: '/advisors/michael.jpg',
   defaultVoiceAgentId: 'agent_9201m6etyhateftsc4kg2x438nwf',
   defaultVoiceAgentName: 'Alex - Live Chat',
   defaultOutboundPhoneId: 'phnum_1101m5f2y5njf0699jxvvvmfgww4',

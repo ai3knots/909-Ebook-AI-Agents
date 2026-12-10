@@ -145,7 +145,7 @@ export default function LeadEngagementHistory({
         leadId: lead._id,
         to: leadEmail,
         recipientName: `${lead.firstName || ""} ${lead.lastName || ""}`.trim() || "Author",
-        subject: `Re: Following up on your book project with MPH`,
+        subject: `Re: Following up on your book project with Marketing & Publishing Studio`,
         body: replyBody.trim(),
         scenario: "general",
         attachments: leadReplyAttachments.length > 0 ? leadReplyAttachments : undefined,
@@ -676,7 +676,7 @@ export default function LeadEngagementHistory({
                         <div className="flex items-center gap-2 flex-wrap">
                           <CheckCircle2 size={15} className="text-emerald-600" />
                           <span className="text-xs font-extrabold text-emerald-950">
-                            Alex (MPH Advisor) &bull; To:{" "}
+                            Michael (Advisor) &bull; To:{" "}
                             <span className="font-mono">{entry.recipientEmail}</span>
                           </span>
                           {entry.scenario && (

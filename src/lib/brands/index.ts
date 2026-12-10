@@ -2,18 +2,16 @@
  * Brand registry: the single source of truth for every brand this app serves.
  * Pure and dependency-free (client + server safe).
  */
-import { MPH_BRAND } from './mph';
 import { MPS_BRAND } from './mps';
 import { BRAND_KEYS, type BrandConfig, type BrandKey } from './types';
 
 export * from './types';
-export { MPH_BRAND, MPS_BRAND };
+export { MPS_BRAND };
 
 /** This project is the Studio fork: anything without a brand is Studio's. */
 export const DEFAULT_BRAND: BrandKey = 'mps';
 
 const REGISTRY: Record<BrandKey, BrandConfig> = {
-  mph: MPH_BRAND,
   mps: MPS_BRAND,
 };
 

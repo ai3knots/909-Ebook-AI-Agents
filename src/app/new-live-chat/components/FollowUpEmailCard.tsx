@@ -48,7 +48,7 @@ export default function FollowUpEmailCard({
 
   const initialDraft = chat?.followUpEmailDraft;
 
-  const [advisorName, setAdvisorName] = useState<string>(initialDraft?.advisorName || 'Alex');
+  const [advisorName, setAdvisorName] = useState<string>(initialDraft?.advisorName || 'Michael');
   const [senderEmail, setSenderEmail] = useState<string>(initialDraft?.advisorEmail || '');
   const [advisorPhone, setAdvisorPhone] = useState<string>(initialDraft?.advisorPhone || '');
   const [ccEmail, setCcEmail] = useState<string>(initialDraft?.ccEmail || '');

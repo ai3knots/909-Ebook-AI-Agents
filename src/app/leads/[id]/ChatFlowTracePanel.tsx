@@ -39,7 +39,7 @@ function TraceRow({ row, turn }: { row: FlowTraceRow; turn: number }) {
       </p>
       {(row.directive || row.nextQuestion) && (
         <p className="text-slate-500 pl-12">
-          <span className="font-semibold">Told Alex:</span> {row.directive || row.nextQuestion}
+          <span className="font-semibold">Told Michael:</span> {row.directive || row.nextQuestion}
         </p>
       )}
     </li>

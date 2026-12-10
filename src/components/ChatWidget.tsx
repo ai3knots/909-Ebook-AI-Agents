@@ -21,7 +21,7 @@ import { postIdleMessage } from './chat-widget/postIdleMessage';
 import { WidgetFloatingLauncher, WidgetHeader } from './chat-widget/WidgetHeader';
 import { WidgetMessageFeed } from './chat-widget/WidgetMessageFeed';
 import { WidgetComposer } from './chat-widget/WidgetComposer';
-import { MPH_BRAND } from '@/lib/brands/mph';
+import { MPS_BRAND } from '@/lib/brands/mps';
 import { AdvisorAvatarContext } from './chat-widget/advisorAvatarContext';
 import { widgetThemeCssVars } from '@/lib/brands/widgetTheme';
 import {
@@ -52,7 +52,7 @@ export default function ChatWidget({
   initialRuntimeConfig,
   showClearChat,
   showTimestamps = false,
-  theme = MPH_BRAND.widget.theme,
+  theme = MPS_BRAND.widget.theme,
   advisorAvatarSrc = LIVE_CHAT_ADVISOR.widgetAvatarSrc,
 }: ChatWidgetProps) {
   const [isOpen, setIsOpen] = useState(initialOpen || inline);

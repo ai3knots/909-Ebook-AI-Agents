@@ -100,7 +100,7 @@ export default function DashboardHeader({
             title="Click to configure ElevenLabs Voice Agent & Outbound Caller ID"
           >
             <PhoneCall className="w-3.5 h-3.5 text-orange-600" />
-            <span className="truncate max-w-[130px]">{runtimeConfig.voiceAgentName || 'Alex'}</span>
+            <span className="truncate max-w-[130px]">{runtimeConfig.voiceAgentName || 'Michael'}</span>
             <span className="text-orange-300">•</span>
             <span className="font-mono text-[11px] text-orange-800">
               {runtimeConfig.outboundPhoneNumber || '(470) 487-8977'}

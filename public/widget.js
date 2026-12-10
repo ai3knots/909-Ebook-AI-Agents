@@ -20,7 +20,7 @@
   var scriptSrc = currentScript ? currentScript.src : '';
   // Brand hint (e.g. data-brand="mps"). The server trusts the page domain first; this is a fallback.
   var brandHint = ((currentScript && currentScript.getAttribute('data-brand')) || '').trim().toLowerCase();
-  var defaultOrigin = 'https://ai.marketingandpublishinghousellc.com';
+  var defaultOrigin = 'https://ai.marketingandpublishingstudiollc.com';
 
   var hostOrigin = defaultOrigin;
   try {

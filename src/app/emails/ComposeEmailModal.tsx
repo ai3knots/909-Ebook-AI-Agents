@@ -186,7 +186,7 @@ export default function ComposeEmailModal({
 
     // Auto-fill a smart default subject
     if (!subject) {
-      setSubject(`Marketing & Publishing House — Follow-Up for ${lead.firstName || "Author"}`);
+      setSubject(`Marketing & Publishing Studio — Follow-Up for ${lead.firstName || "Author"}`);
     }
   };
 

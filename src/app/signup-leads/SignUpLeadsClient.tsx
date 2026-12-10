@@ -546,16 +546,13 @@ const result = await response.json();`;
                   <p className="font-bold">Only submissions from authorized hosts are accepted:</p>
                   <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px]">
                     <span className="px-2 py-0.5 rounded bg-white border border-emerald-200">
-                      marketingandpublishinghousellc.com
+                      marketingandpublishingstudiollc.com
                     </span>
                     <span className="px-2 py-0.5 rounded bg-white border border-emerald-200">
-                      www.marketingandpublishinghousellc.com
+                      www.marketingandpublishingstudiollc.com
                     </span>
                     <span className="px-2 py-0.5 rounded bg-white border border-emerald-200">
-                      ai.marketingandpublishinghousellc.com
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-white border border-emerald-200">
-                      thebestdevsolutions.space
+                      ai.marketingandpublishingstudiollc.com
                     </span>
                   </div>
                 </div>

@@ -86,7 +86,7 @@ export default function LeadEmailOutreachCard({
         toast.success(
           res.emailHumanApprovalRequired
             ? "Email Human Approval ON — drafts await approval"
-            : "Email Human Approval OFF — Alex sends directly"
+            : "Email Human Approval OFF — Michael sends directly"
         );
         router.refresh();
       } else {
@@ -149,7 +149,7 @@ export default function LeadEmailOutreachCard({
               ? "bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100"
               : "bg-emerald-100 text-emerald-900 border-emerald-300 hover:bg-emerald-200"
           }`}
-          title="Switch between Human Approval Required (ON) and Direct Alex Auto-Send (OFF)"
+          title="Switch between Human Approval Required (ON) and Direct Michael Auto-Send (OFF)"
         >
           {approvalRequired ? <ShieldCheck size={12} /> : <Zap size={12} />}
           <span>{approvalRequired ? "Approval: ON" : "Approval: OFF"}</span>
@@ -200,7 +200,7 @@ export default function LeadEmailOutreachCard({
           {latestSent?.sentBy && (
             <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
               {latestSent.sentBy === "alex_auto"
-                ? "Auto-Sent by Alex"
+                ? "Auto-Sent by Michael"
                 : latestSent.sentBy === "manual_general"
                   ? "Manual General Dispatch"
                   : "Human Approved & Sent"}

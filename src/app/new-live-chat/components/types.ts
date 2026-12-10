@@ -292,7 +292,7 @@ export function isRealPhone(phone?: string): boolean {
   return /\d{7,}/.test(trimmed);
 }
 
-export const DEFAULT_LIVE_STATS_DOMAIN = 'marketingandpublishinghousellc.com';
+export const DEFAULT_LIVE_STATS_DOMAIN = 'marketingandpublishingstudiollc.com';
 
 export type CountryBucketType = 'all' | 'USA' | 'Pakistan' | 'Other';
 

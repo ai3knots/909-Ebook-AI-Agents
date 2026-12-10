@@ -30,7 +30,7 @@ export function sanitizeVisitorPageUrl(rawUrl?: string): string {
   if (!trimmed) return '';
   if (trimmed.toLowerCase().includes('/embed/chat')) {
     try {
-      const parsed = new URL(trimmed, 'https://ai.marketingandpublishinghousellc.com');
+      const parsed = new URL(trimmed, 'https://ai.marketingandpublishingstudiollc.com');
       const nestedPageUrl = parsed.searchParams.get('pageUrl');
       if (nestedPageUrl && !nestedPageUrl.toLowerCase().includes('/embed/chat')) {
         return sanitizeVisitorPageUrl(nestedPageUrl);
@@ -93,7 +93,7 @@ export function parseCampaignAndDeviceFromUrl(
 
   if (pageUrl) {
     try {
-      const parsed = new URL(pageUrl, 'https://marketingandpublishinghousellc.com');
+      const parsed = new URL(pageUrl, 'https://marketingandpublishingstudiollc.com');
       utmSource = utmSource || parsed.searchParams.get('utm_source') || '';
       utmMedium = utmMedium || parsed.searchParams.get('utm_medium') || '';
       utmCampaign = utmCampaign || parsed.searchParams.get('utm_campaign') || '';

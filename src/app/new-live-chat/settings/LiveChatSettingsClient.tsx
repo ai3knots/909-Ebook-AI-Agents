@@ -30,6 +30,7 @@ import {
   LIVE_CHAT_ADVISOR,
   resolveLiveChatAdvisorName,
 } from '@/lib/liveChatAdvisorConfig';
+import { MPS_BRAND } from '@/lib/brands/mps';
 import StaticMessagesAndDelaySettingsCard from '@/components/live-chat/StaticMessagesAndDelaySettingsCard';
 
 const PRESET_MODELS = [
@@ -326,7 +327,7 @@ export default function LiveChatSettingsClient({ initialConfig }: LiveChatSettin
                     Pre-Typing Reading Delay (Before Typing Indicator)
                   </label>
                   <p className="text-[11px] text-slate-400">
-                    Quiet pause right after author sends a message before Alex starts typing.
+                    Quiet pause right after author sends a message before Michael starts typing.
                   </p>
                 </div>
                 <span className="font-mono text-xs font-extrabold text-amber-400 bg-amber-500/20 px-2 py-0.5 rounded-lg border border-amber-500/30">
@@ -460,7 +461,7 @@ export default function LiveChatSettingsClient({ initialConfig }: LiveChatSettin
         <StaticMessagesAndDelaySettingsCard
           mode="embedded"
           theme="dark"
-          advisorName={configDraft.advisorName || 'Alex'}
+          advisorName={configDraft.advisorName || 'Michael'}
           value={configDraft.sequenceConfig || DEFAULT_LIVE_CHAT_SEQUENCE_CONFIG}
           onChange={(nextSeq) => {
             setConfigDraft((prev) => ({
@@ -520,7 +521,7 @@ export default function LiveChatSettingsClient({ initialConfig }: LiveChatSettin
                 type="text"
                 value={configDraft.advisorName || ''}
                 onChange={(e) => updateField('advisorName', e.target.value)}
-                placeholder="Alex"
+                placeholder="Michael"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs font-semibold focus:outline-none focus:border-amber-500"
               />
             </div>
@@ -529,7 +530,7 @@ export default function LiveChatSettingsClient({ initialConfig }: LiveChatSettin
               <input
                 type="text"
                 disabled
-                value="Marketing And Publishing House LLC"
+                value={MPS_BRAND.company.legalName}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50 text-slate-400 text-xs font-semibold cursor-not-allowed"
               />
             </div>

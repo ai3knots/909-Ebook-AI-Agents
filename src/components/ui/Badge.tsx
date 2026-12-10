@@ -157,7 +157,7 @@ export function PpcOriginBadge({
   if (!meta || meta.key === 'unknown') return null;
   return (
     <span
-      title={meta.key === 'human_ppc' ? 'Human LiveChat was live — AI voice agent calls this lead' : 'Alex (AI widget) was live'}
+      title={meta.key === 'human_ppc' ? 'Human LiveChat was live — AI voice agent calls this lead' : 'Michael (AI widget) was live'}
       className={`inline-flex items-center text-[0.68rem] font-bold border px-1.5 py-0.5 rounded-md ${meta.badgeClass} ${className}`}
     >
       {meta.label}

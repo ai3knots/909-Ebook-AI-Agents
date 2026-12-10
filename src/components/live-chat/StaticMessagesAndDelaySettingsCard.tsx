@@ -31,7 +31,7 @@ export default function StaticMessagesAndDelaySettingsCard({
   onChange,
   theme = 'dark',
   mode = 'embedded',
-  advisorName = 'Alex',
+  advisorName = 'Michael',
   externalInteractedDelay,
   onExternalDelaySynced,
 }: StaticMessagesAndDelaySettingsCardProps) {

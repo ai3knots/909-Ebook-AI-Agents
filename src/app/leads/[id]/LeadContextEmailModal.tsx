@@ -172,7 +172,7 @@ export default function LeadContextEmailModal({
         toast.success(
           res.emailHumanApprovalRequired
             ? "Human Approval turned ON (Drafts await approval)"
-            : "Human Approval turned OFF (Alex can send directly)"
+            : "Human Approval turned OFF (Michael can send directly)"
         );
         router.refresh();
       } else {
@@ -360,12 +360,12 @@ export default function LeadContextEmailModal({
                 ? "bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100"
                 : "bg-emerald-100 text-emerald-900 border-emerald-300 hover:bg-emerald-200"
             }`}
-            title="Toggle CRM Human Approval requirement for Alex's outgoing emails"
+            title="Toggle CRM Human Approval requirement for Michael's outgoing emails"
           >
             {approvalRequired ? <ShieldCheck size={13} /> : <Zap size={13} />}
             {approvalRequired
               ? "Human Approval: ON (CRM Review)"
-              : "Human Approval: OFF (Alex Direct Send)"}
+              : "Human Approval: OFF (Michael Direct Send)"}
           </button>
         </div>
       )}

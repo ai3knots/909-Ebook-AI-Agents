@@ -286,7 +286,7 @@ export default function EmailThreadModal({
                           ) : (
                             <>
                               <span className="text-amber-800 font-extrabold">
-                                Alex (MPH Advisor)
+                                Michael (Advisor)
                               </span>
                               {msg.scenario && (
                                 <span className="px-1.5 py-0.5 rounded text-[9px] uppercase tracking-wider bg-white text-slate-600 border border-amber-200">

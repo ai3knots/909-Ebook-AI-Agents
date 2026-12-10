@@ -112,7 +112,7 @@ async function fetchDraftItems(leadId?: string, search?: string): Promise<EmailL
       threadId: `draft_thread_${l._id}`,
       direction: 'draft',
       status: 'pending_approval',
-      from: { name: `${d.advisorName || contactConfig.advisorName} (MPH Advisor)`, address: resolvedEmail },
+      from: { name: `${d.advisorName || contactConfig.advisorName} (Advisor)`, address: resolvedEmail },
       to: [{ name: d.recipientName || getAuthorName(l, ''), address: d.recipientEmail || l.email || '' }],
       subject: d.subject || 'Draft Follow-Up Email',
       snippet: cleanedBody.replace(/\s+/g, ' ').substring(0, 180),

@@ -36,7 +36,7 @@ function formatTranscript(messages: any[]): string {
   return messages
     .map((m: any) => {
       const roleLabel =
-        m.role === 'user' ? 'Customer' : m.role === 'admin' ? 'CRM Admin' : 'Emma (MPH Advisor)';
+        m.role === 'user' ? 'Customer' : m.role === 'admin' ? 'CRM Admin' : 'Advisor';
       return `${roleLabel}: ${m.content}`;
     })
     .join('\n');
@@ -51,7 +51,7 @@ async function invokeGeminiAnalysis(transcriptText: string, apiKey: string): Pro
     temperature: 0.3,
   });
 
-  const prompt = `You are an expert CRM Intelligence Analyst for Marketing And Publishing House LLC (MPH).
+  const prompt = `You are an expert CRM Intelligence Analyst for Marketing And Publishing Studio LLC.
 Analyze this chat transcript between a website visitor / author and our chat consultant Emma.
 
 Chat Transcript:

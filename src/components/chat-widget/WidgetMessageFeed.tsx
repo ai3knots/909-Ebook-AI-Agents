@@ -155,7 +155,7 @@ export function WidgetMessageFeed({
         <div className="flex items-center justify-center my-1 animate-in fade-in duration-300">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200/80 text-slate-600 text-[11px] font-semibold shadow-2xs border border-slate-300/60">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>{advisorName || 'Alex'} joined this chat</span>
+            <span>{advisorName || 'Michael'} joined this chat</span>
           </span>
         </div>
       )}

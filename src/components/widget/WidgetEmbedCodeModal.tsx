@@ -128,7 +128,7 @@ export default function WidgetEmbedCodeModal({
               <p className="text-xs font-extrabold text-emerald-950">
                 Currently Serving:{' '}
                 <span className="uppercase">
-                  {config.activeWidget === 'ai' ? 'AI Widget (Alex)' : 'Human LiveChat (360Cloud)'}
+                  {config.activeWidget === 'ai' ? 'AI Widget (Michael)' : 'Human LiveChat (360Cloud)'}
                 </span>
               </p>
               <p className="text-[11px] text-emerald-700 truncate">
@@ -163,7 +163,7 @@ export default function WidgetEmbedCodeModal({
             Replace both old AI and Human widget scripts on your marketing website with this single tag before{' '}
             <code className="text-slate-700 font-semibold">&lt;/body&gt;</code>.{' '}
             <span className="font-semibold text-slate-700">
-              ai.marketingandpublishinghousellc.com always stays AI-only (including previews).
+              ai.marketingandpublishingstudiollc.com always stays AI-only (including previews).
             </span>
           </p>
         </div>

@@ -93,7 +93,7 @@ export function formatTranscript(messages: any[], advisorName = 'Alex'): string 
           ? 'Author'
           : m.role === 'admin'
             ? 'CRM Admin'
-            : `${advisorName} (MPH Advisor)`;
+            : `${advisorName} (Advisor)`;
       return `${roleLabel}: ${m.content}`;
     })
     .join('\n');

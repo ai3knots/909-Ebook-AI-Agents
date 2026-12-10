@@ -84,7 +84,7 @@ export default function WidgetModeSwitch({
           disabled={isLoading}
           onClick={() => handleSelectMode('ai')}
           className={`px-2.5 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-60 ${getBtnClass('ai')}`}
-          title="Switch live website to AI Chat Widget (Alex)"
+          title="Switch live website to AI Chat Widget (Michael)"
         >
           {isLoading && config.activeWidget !== 'ai' ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />

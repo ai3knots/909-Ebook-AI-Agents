@@ -6,7 +6,7 @@ export function extractSanitizedPageUrl(raw?: string | null): string | undefined
   if (!trimmed) return undefined;
   if (trimmed.toLowerCase().includes('/embed/chat')) {
     try {
-      const parsed = new URL(trimmed, 'https://ai.marketingandpublishinghousellc.com');
+      const parsed = new URL(trimmed, 'https://ai.marketingandpublishingstudiollc.com');
       const nested = parsed.searchParams.get('pageUrl');
       if (nested && !nested.toLowerCase().includes('/embed/chat')) {
         return nested.trim();

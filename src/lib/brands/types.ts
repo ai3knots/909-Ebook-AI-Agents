@@ -4,7 +4,8 @@
  * A brand is one public website (with its own live chat widget, mailbox and dashboard workspace)
  * served by this single codebase. Adding a brand = one config file + its env vars.
  */
-export const BRAND_KEYS = ['mph', 'mps'] as const;
+/** This project is the Studio fork: Studio (mps) is the only brand. */
+export const BRAND_KEYS = ['mps'] as const;
 export type BrandKey = (typeof BRAND_KEYS)[number];
 
 /**

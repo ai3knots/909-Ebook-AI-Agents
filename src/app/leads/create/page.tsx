@@ -101,9 +101,9 @@ export default async function CreateLeadPage({ searchParams }: CreateLeadPagePro
                 defaultValue={defaultOrigin}
                 className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white focus:ring-4 focus:ring-amber-500/10 focus:border-amber-500 outline-none transition-all text-[0.95rem] text-slate-900 font-medium cursor-pointer"
               >
-                <option value="signup_form">Website Sign Up (Form Inquiry — Alex)</option>
-                <option value="live_chat">Website Live Chat (Alex)</option>
-                <option value="crm_direct">Direct / Manual CRM Inquiry (Alex)</option>
+                <option value="signup_form">Website Sign Up (Form Inquiry — Michael)</option>
+                <option value="live_chat">Website Live Chat (Michael)</option>
+                <option value="crm_direct">Direct / Manual CRM Inquiry (Michael)</option>
                 <option value="smm">Social Media / Messenger (SMM)</option>
               </select>
             </div>

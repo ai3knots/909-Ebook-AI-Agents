@@ -25,7 +25,7 @@ export function buildWidgetControllerJs(rawConfig: WidgetControllerConfig): stri
   const config = normalizeWidgetControllerConfig(rawConfig);
   const serializedConfig = serializeConfigForJs(config);
 
-  return `/* MPH Conditional Widget Controller (mode=${config.activeWidget}) */
+  return `/* Studio Conditional Widget Controller (mode=${config.activeWidget}) */
 (function () {
   'use strict';
 
@@ -181,10 +181,10 @@ export function buildWidgetControllerJs(rawConfig: WidgetControllerConfig): stri
     hostName = String(window.location.hostname || '').toLowerCase();
   } catch (e) {}
 
-  // ai.marketingandpublishinghousellc.com always stays AI-only (including preview pages)
+  // ai.marketingandpublishingstudiollc.com always stays AI-only (including preview pages)
   var isAiOnlyDomain =
-    hostName === 'ai.marketingandpublishinghousellc.com' ||
-    hostName === 'www.ai.marketingandpublishinghousellc.com';
+    hostName === 'ai.marketingandpublishingstudiollc.com' ||
+    hostName === 'www.ai.marketingandpublishingstudiollc.com';
 
   var loadedMode = !isAiOnlyDomain && CONFIG.activeWidget === 'human' ? 'human' : 'ai';
 

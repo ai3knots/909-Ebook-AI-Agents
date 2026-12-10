@@ -14,7 +14,7 @@ import NotificationsPageClient from './NotificationsPageClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Notifications Center | MPH CRM',
+  title: 'Notifications Center | Studio CRM',
   description: 'Searchable, paginated automated activity feed with date and module-wise filters.',
 };
 

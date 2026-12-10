@@ -22,11 +22,11 @@ export interface WidgetControllerUpdateInput {
 export const WIDGET_CONTROLLER_CONFIG_KEY = 'widget_controller_config';
 
 export const DEFAULT_WIDGET_CONTROLLER_ORIGIN =
-  'https://ai.marketingandpublishinghousellc.com';
+  'https://ai.marketingandpublishingstudiollc.com';
 
 export const DEFAULT_WIDGET_CONTROLLER_CONFIG: WidgetControllerConfig = {
   activeWidget: 'ai',
-  aiScriptUrl: 'https://ai.marketingandpublishinghousellc.com/widget.js?v=4.2',
+  aiScriptUrl: 'https://ai.marketingandpublishingstudiollc.com/widget.js?v=4.2',
   humanTimeScriptUrl: 'https://livechat.360cloud.site/assets/js/lc-time.js?v=1793285843',
   humanEmbedScriptUrl: 'https://livechat.360cloud.site/widget/embed.js?v=1793374357',
   humanDataSite: 'https://livechat.360cloud.site',

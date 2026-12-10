@@ -52,7 +52,7 @@ function extractCleanPageUrl(rawUrl?: string | null): string {
   if (!trimmed) return '';
   if (!trimmed.toLowerCase().includes('/embed/chat')) return trimmed;
   try {
-    const parsed = new URL(trimmed, 'https://ai.marketingandpublishinghousellc.com');
+    const parsed = new URL(trimmed, 'https://ai.marketingandpublishingstudiollc.com');
     const nested =
       parsed.searchParams.get('pageUrl') ||
       parsed.searchParams.get('ref') ||
