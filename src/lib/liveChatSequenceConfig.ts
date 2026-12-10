@@ -1,4 +1,16 @@
 import { DEFAULT_MAX_SILENCE_CHECKINS, SILENCE_CHECKINS_UPPER_LIMIT } from './liveChatCheckInRules';
+import {
+  DEFAULT_POST_INTERACTION_STEPS,
+  DEFAULT_PRE_INTERACTION_STEPS,
+  FollowUpStep,
+  MIN_POST_SILENCE_SECONDS,
+  enabledSteps,
+  migrateLegacyPostSteps,
+  migrateLegacyPreSteps,
+  normalizeFollowUpSteps,
+} from './liveChatFollowUpSteps';
+
+export type { FollowUpStep, FollowUpKind, FollowUpList } from './liveChatFollowUpSteps';
 
 export interface StaticSequenceStepConfig {
   enabled: boolean;
@@ -8,124 +20,89 @@ export interface StaticSequenceStepConfig {
 }
 
 export interface LiveChatSequenceConfig {
+  /** Opening bubble, sent as soon as the chat opens. */
   firstMessage: StaticSequenceStepConfig;
-  secondMessage: StaticSequenceStepConfig;
-  thirdMessage: StaticSequenceStepConfig;
+  /** Sent one after another while the visitor has not replied; stops at the first reply. */
+  preInteraction: FollowUpStep[];
+  /** Sent when a visitor who replied goes quiet; restarts from step 1 after each reply. */
+  postInteraction: FollowUpStep[];
   interactedDelaySeconds: number;
+  /** Derived: delay of the first enabled post step. Kept for readers of the older field. */
   postInteractionInactivitySeconds: number;
-  postInteractionCheckInText: string;
+  /** How many quiet spells per chat may start the post-interaction steps. 0 turns them off. */
   maxSilenceCheckIns: number;
 }
 
 export const DEFAULT_LIVE_CHAT_SEQUENCE_CONFIG: LiveChatSequenceConfig = {
-  // Studio opening: two short bubbles, then one nudge if the visitor stays silent.
-  // Message 2 goes out 6s after message 1 and Message 3 30s after Message 2. All three wait
-  // while the visitor is typing and are skipped once the visitor has replied.
+  // Studio opening: greeting at once, then short nudges while the visitor stays silent. Every
+  // follow-up waits while the visitor is typing and the pre steps stop once they reply.
   firstMessage: {
     enabled: true,
     delaySeconds: 0,
     text: 'Hi, this is {advisorName}, Sr. Publishing Consultant, here to assist you. How are you doing today?',
     options: [],
   },
-  secondMessage: {
-    enabled: true,
-    delaySeconds: 6,
-    text: 'Are you looking to get your book published?',
-    options: [],
-  },
-  thirdMessage: {
-    enabled: true,
-    delaySeconds: 30,
-    text: 'Are you still there? Happy to answer any question about your book.',
-    options: [],
-  },
+  preInteraction: DEFAULT_PRE_INTERACTION_STEPS,
+  postInteraction: DEFAULT_POST_INTERACTION_STEPS,
   interactedDelaySeconds: 20,
-  postInteractionInactivitySeconds: 30,
-  postInteractionCheckInText: 'Still with me? Feel free to ask me anything about your book.',
+  postInteractionInactivitySeconds: DEFAULT_POST_INTERACTION_STEPS[0].delaySeconds,
   maxSilenceCheckIns: DEFAULT_MAX_SILENCE_CHECKINS,
 };
 
-function parseOptionalNumber(val: unknown): number {
-  if (typeof val === 'number') return val;
-  if (val === '' || val === null || val === undefined) return NaN;
-  return Number(val);
-}
-
 function clampSeconds(val: unknown, fallback: number, min: number, max: number): number {
-  const num = parseOptionalNumber(val);
+  const num = typeof val === 'number' ? val : val === '' || val == null ? NaN : Number(val);
   if (Number.isNaN(num)) return fallback;
   return Math.min(Math.max(num, min), max);
 }
 
-function normalizeStep(
-  raw: Partial<StaticSequenceStepConfig> | undefined | null,
-  defaults: StaticSequenceStepConfig
-): StaticSequenceStepConfig {
-  const safeRaw = raw && typeof raw === 'object' ? raw : {};
-  const enabled = typeof safeRaw.enabled === 'boolean' ? safeRaw.enabled : defaults.enabled;
-  const delaySeconds = clampSeconds(safeRaw.delaySeconds, defaults.delaySeconds, 0, 600);
-  const text =
-    typeof safeRaw.text === 'string' && safeRaw.text.trim().length > 0
-      ? safeRaw.text.trim()
-      : defaults.text;
-  const options = Array.isArray(safeRaw.options)
-    ? safeRaw.options.map((o) => String(o).trim()).filter(Boolean)
-    : [...defaults.options];
-
+function normalizeFirstMessage(raw: unknown): StaticSequenceStepConfig {
+  const defaults = DEFAULT_LIVE_CHAT_SEQUENCE_CONFIG.firstMessage;
+  const r = raw && typeof raw === 'object' ? (raw as Partial<StaticSequenceStepConfig>) : {};
   return {
-    enabled,
-    delaySeconds,
-    text,
-    options,
+    enabled: typeof r.enabled === 'boolean' ? r.enabled : defaults.enabled,
+    delaySeconds: clampSeconds(r.delaySeconds, defaults.delaySeconds, 0, 600),
+    text: typeof r.text === 'string' && r.text.trim() ? r.text.trim() : defaults.text,
+    options: Array.isArray(r.options) ? r.options.map((o) => String(o).trim()).filter(Boolean) : [...defaults.options],
   };
 }
 
+/** New lists win; an older saved config (second/third message, one check-in) is converted. */
+function resolveSteps(raw: Record<string, unknown>, list: 'pre' | 'post'): FollowUpStep[] {
+  const key = list === 'pre' ? 'preInteraction' : 'postInteraction';
+  if (Array.isArray(raw[key])) return normalizeFollowUpSteps(raw[key], list);
+  const legacy = list === 'pre' ? migrateLegacyPreSteps(raw) : migrateLegacyPostSteps(raw);
+  if (legacy) return legacy;
+  return normalizeFollowUpSteps(
+    list === 'pre' ? DEFAULT_PRE_INTERACTION_STEPS : DEFAULT_POST_INTERACTION_STEPS,
+    list
+  );
+}
+
 export function normalizeLiveChatSequenceConfig(
-  raw?: Partial<LiveChatSequenceConfig> | null,
+  raw?: Partial<LiveChatSequenceConfig> | Record<string, unknown> | null,
   fallbackInteractedDelay?: number
 ): LiveChatSequenceConfig {
-  const safeRaw = raw && typeof raw === 'object' ? raw : {};
+  const safeRaw: Record<string, unknown> = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
   const defaultInteracted =
     typeof fallbackInteractedDelay === 'number' && !Number.isNaN(fallbackInteractedDelay)
       ? clampSeconds(fallbackInteractedDelay, DEFAULT_LIVE_CHAT_SEQUENCE_CONFIG.interactedDelaySeconds, 0, 120)
       : DEFAULT_LIVE_CHAT_SEQUENCE_CONFIG.interactedDelaySeconds;
 
-  const interactedDelaySeconds = clampSeconds(
-    typeof safeRaw.interactedDelaySeconds === 'number'
-      ? safeRaw.interactedDelaySeconds
-      : Number(safeRaw.interactedDelaySeconds),
-    defaultInteracted,
-    0,
-    120
-  );
-
-  const postInteractionInactivitySeconds = clampSeconds(
-    typeof safeRaw.postInteractionInactivitySeconds === 'number'
-      ? safeRaw.postInteractionInactivitySeconds
-      : Number(safeRaw.postInteractionInactivitySeconds),
-    DEFAULT_LIVE_CHAT_SEQUENCE_CONFIG.postInteractionInactivitySeconds,
-    15,
-    600
-  );
-
-  const postInteractionCheckInText =
-    typeof safeRaw.postInteractionCheckInText === 'string' &&
-    safeRaw.postInteractionCheckInText.trim().length > 0
-      ? safeRaw.postInteractionCheckInText.trim()
-      : DEFAULT_LIVE_CHAT_SEQUENCE_CONFIG.postInteractionCheckInText;
-
-  const maxSilenceCheckIns = Math.round(
-    clampSeconds(safeRaw.maxSilenceCheckIns, DEFAULT_MAX_SILENCE_CHECKINS, 0, SILENCE_CHECKINS_UPPER_LIMIT)
-  );
+  const preInteraction = resolveSteps(safeRaw, 'pre');
+  const postInteraction = resolveSteps(safeRaw, 'post');
+  const firstPost = enabledSteps(postInteraction)[0];
 
   return {
-    maxSilenceCheckIns,
-    firstMessage: normalizeStep(safeRaw.firstMessage, DEFAULT_LIVE_CHAT_SEQUENCE_CONFIG.firstMessage),
-    secondMessage: normalizeStep(safeRaw.secondMessage, DEFAULT_LIVE_CHAT_SEQUENCE_CONFIG.secondMessage),
-    thirdMessage: normalizeStep(safeRaw.thirdMessage, DEFAULT_LIVE_CHAT_SEQUENCE_CONFIG.thirdMessage),
-    interactedDelaySeconds,
-    postInteractionInactivitySeconds,
-    postInteractionCheckInText,
+    firstMessage: normalizeFirstMessage(safeRaw.firstMessage),
+    preInteraction,
+    postInteraction,
+    interactedDelaySeconds: clampSeconds(safeRaw.interactedDelaySeconds, defaultInteracted, 0, 120),
+    postInteractionInactivitySeconds: firstPost
+      ? Math.max(firstPost.delaySeconds, MIN_POST_SILENCE_SECONDS)
+      : DEFAULT_LIVE_CHAT_SEQUENCE_CONFIG.postInteractionInactivitySeconds,
+    maxSilenceCheckIns: Math.round(
+      clampSeconds(safeRaw.maxSilenceCheckIns, DEFAULT_MAX_SILENCE_CHECKINS, 0, SILENCE_CHECKINS_UPPER_LIMIT)
+    ),
   };
 }
 

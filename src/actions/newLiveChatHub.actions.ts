@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { getSessionUser } from '@/lib/auth';
 import { filterAccessibleChatIds } from '@/services/brand/chatBrandGuard';
 import type { LiveChatSequenceConfig } from '@/lib/liveChatSequenceConfig';
 import type { LiveChatAdvisorPersona } from '@/lib/liveChatAdvisorConfig';
@@ -9,6 +10,7 @@ import {
   NewLiveChatRuntimeConfig,
   saveLiveChatRuntimeConfig,
 } from '@/services/liveChat/runtimeConfig.service';
+import { saveLiveChatSequenceConfig } from '@/services/liveChat/sequenceConfig.service';
 import {
   cancelScheduledLeadCall,
   deleteLiveChatCalls,
@@ -50,6 +52,15 @@ export async function saveNewLiveChatRuntimeConfigAction(input: {
 }) {
   const res = await saveLiveChatRuntimeConfig(input);
   if (res.success) safeRevalidate(['/new-live-chat', '/new-live-chat/settings', '/agent/settings']);
+  return res;
+}
+
+/** Saves only the chat opening and follow-ups (the Follow-ups page and the settings card). */
+export async function saveLiveChatSequenceAction(sequence: Partial<LiveChatSequenceConfig>) {
+  // /new-live-chat pages are public in proxy.ts, so this action checks the login itself.
+  if (!(await getSessionUser())) return { success: false as const, error: 'Please sign in again.' };
+  const res = await saveLiveChatSequenceConfig(sequence);
+  if (res.success) safeRevalidate(['/new-live-chat', '/new-live-chat/settings', '/chat-follow-ups']);
   return res;
 }
 

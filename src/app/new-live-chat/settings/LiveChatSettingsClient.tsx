@@ -119,7 +119,7 @@ export default function LiveChatSettingsClient({ initialConfig }: LiveChatSettin
         setConfigDraft(res.config);
         setHasChanges(false);
         toast.success(
-          `Configuration saved! Interacted reply delay: ${res.config.delaySeconds}s • Sequence: ${normalizedSequence.firstMessage.delaySeconds}s -> ${normalizedSequence.secondMessage.delaySeconds}s -> ${normalizedSequence.thirdMessage.delaySeconds}s`
+          `Configuration saved! Interacted reply delay: ${res.config.delaySeconds}s • ${normalizedSequence.preInteraction.length} pre / ${normalizedSequence.postInteraction.length} post follow-ups`
         );
         router.refresh();
       } else {

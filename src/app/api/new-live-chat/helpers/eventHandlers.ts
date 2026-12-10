@@ -6,6 +6,7 @@ import { appendChatMessage } from '@/lib/chatLog';
 import { extractClientIp } from '@/lib/geoIp';
 import { enqueueStayTimeUpdate, flushVisitorExitImmediately } from '@/lib/stayTimeBuffer';
 import { visitorRealtimeBus } from '@/lib/visitorRealtimeBus';
+import { followUpMessageId } from '@/lib/liveChatFollowUpSteps';
 import { normalizeIncomingMessagePayload } from './chatTurn';
 import { getFastRuntimeConfig, jsonError, jsonSuccess, resolveAdvisorIdentity } from './http';
 import {
@@ -21,6 +22,8 @@ import {
   dispatchAdminOpenWidgetCommand,
   persistInactivityCheckMessage,
   isIdleMessageBlocked,
+  parseFollowUpRequest,
+  resolveFollowUpGate,
   updateVisitorWidgetState,
 } from './widgetState';
 
@@ -551,26 +554,33 @@ async function handleInactivityCheck(ctx: LiveChatEventDispatchContext) {
   const checkText = (ctx.body.message || ctx.body.text || 'Are we connected?').trim();
 
   const step = typeof ctx.body?.step === 'number' ? ctx.body.step : undefined;
+  const followUp = parseFollowUpRequest(ctx.body?.followUp);
   const runtimeConfig = await getFastRuntimeConfig();
-  const blocked = await isIdleMessageBlocked({
-    sessionId: ctx.currentSessionId,
-    text: checkText,
-    step,
-    maxCheckIns: runtimeConfig?.sequenceConfig?.maxSilenceCheckIns,
-  });
-  if (!blocked) {
+  const maxCheckIns = runtimeConfig?.sequenceConfig?.maxSilenceCheckIns;
+  // Older widgets still cached in browsers send only `step`: keep their text-based rule.
+  const gate = followUp
+    ? await resolveFollowUpGate({ sessionId: ctx.currentSessionId, followUp, maxSeries: maxCheckIns })
+    : (await isIdleMessageBlocked({ sessionId: ctx.currentSessionId, text: checkText, step, maxCheckIns }))
+      ? 'blocked'
+      : null;
+
+  if (!gate) {
     await persistInactivityCheckMessage({
       sessionId: ctx.currentSessionId,
       checkText,
       proactiveMessages: introMsgs,
       options: Array.isArray(ctx.body?.options) ? ctx.body.options : undefined,
       step,
+      mid: followUp
+        ? followUpMessageId(followUp.list, followUp.stepId, followUp.list === 'post' && followUp.index === 0)
+        : undefined,
     });
   }
 
   return jsonSuccess({
     success: true,
-    blocked,
+    blocked: gate === 'blocked',
+    skipped: gate === 'skipped',
     type: 'inactivity_check',
     message: checkText,
   });

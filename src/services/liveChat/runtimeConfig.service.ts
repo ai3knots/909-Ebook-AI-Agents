@@ -37,7 +37,7 @@ export interface NewLiveChatRuntimeConfig {
   availablePhoneNumbers?: Array<{ phone_number_id: string; phone_number: string; label?: string; provider?: string }>;
 }
 
-const NEW_LIVE_CHAT_CONFIG_KEY = 'new_live_chat_runtime_config';
+export const NEW_LIVE_CHAT_CONFIG_KEY = 'new_live_chat_runtime_config';
 const DEFAULT_LIVE_CHAT_MODEL = 'gemini-3.5-flash-lite';
 const DEFAULT_LIVE_CHAT_DELAY_ENABLED = true;
 const DEFAULT_LIVE_CHAT_DELAY_SECONDS = 20;

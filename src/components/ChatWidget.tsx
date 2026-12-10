@@ -8,7 +8,11 @@ import {
   resolveLiveChatAdvisorName,
 } from '@/lib/liveChatAdvisorConfig';
 import { useWidgetRemoteBridge } from './chat-widget/useWidgetRemoteBridge';
-import { useInactivityEscalation } from './chat-widget/useInactivityEscalation';
+import {
+  useInactivityEscalation,
+  type FollowUpDispatchParams,
+  type FollowUpDispatchResult,
+} from './chat-widget/useInactivityEscalation';
 import { useWidgetPresence } from './chat-widget/useWidgetPresence';
 import { useWidgetAttachments } from './chat-widget/useWidgetAttachments';
 import { useWidgetSync, WidgetSyncSharedRefs } from './chat-widget/useWidgetSync';
@@ -157,9 +161,9 @@ export default function ChatWidget({
   });
 
   const dispatchIdleAgentMessage = useCallback(
-    async (text: string, prefix: 'nudge' | 'inact', options?: string[], step?: number) => {
+    async ({ text, list, index, step, options }: FollowUpDispatchParams): Promise<FollowUpDispatchResult> => {
       if (isConversationCompletedRef.current || hasScheduledCallRef.current || isWaitingForUserRef.current) {
-        return;
+        return 'blocked';
       }
 
       const currentSid = sessionId || safeStorage.getItem('mph_chat_session_id') || '';
@@ -168,20 +172,21 @@ export default function ChatWidget({
         const introBubbles = (messagesRef.current || [])
           .filter((m) => m.role === 'agent' && m.text.trim() !== text.trim())
           .map((m) => ({ role: 'agent', content: m.text }));
-        const accepted = await postIdleMessage(apiEndpoint, {
+        const result = await postIdleMessage(apiEndpoint, {
           message: text,
-          step,
+          followUp: { list, index, stepId: step.id, kind: step.kind },
           options,
           sessionId: currentSid,
           visitor: getVisitorContext(),
           proactiveMessages: introBubbles,
         });
+        if (result !== 'sent') return result;
         // If the visitor wrote while we were saving, the server sync places the nudge in order.
-        if (!accepted || lastUserMessageSentAtRef.current !== sentAt) return;
+        if (lastUserMessageSentAtRef.current !== sentAt) return 'sent';
       }
 
       const msgObj: Message = {
-        id: `${prefix}_${step ? `step${step}_` : ''}${Date.now()}`,
+        id: `inact_${list}_${step.id}_${Date.now()}`,
         role: 'agent',
         text,
         ...(Array.isArray(options) && options.length > 0 ? { options } : {}),
@@ -206,6 +211,7 @@ export default function ChatWidget({
       });
 
       notifyIncomingAgentMessage(text);
+      return 'sent';
     },
     [apiEndpoint, sessionId, notifyIncomingAgentMessage]
   );
@@ -223,11 +229,10 @@ export default function ChatWidget({
       isConversationCompletedRef.current ||
       hasScheduledCallRef.current ||
       isWaitingForUserRef.current,
-    getMessages: () => messagesRef.current,
     onTypingChange: setIsAgentTyping,
-    onDispatchStep: async ({ text, step, options }) => {
+    onDispatchStep: async (params) => {
       hasSentInactivityPromptRef.current = true;
-      await dispatchIdleAgentMessage(text, 'inact', options, step);
+      return dispatchIdleAgentMessage(params);
     },
   });
 

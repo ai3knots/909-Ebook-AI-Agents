@@ -1,5 +1,5 @@
 /**
- * Puts the code's default chat sequence (opening bubbles, nudges, 30s silence check-in) into the
+ * Puts the code's default chat sequence (opening bubble, pre- and post-interaction follow-ups) into the
  * database setting `new_live_chat_runtime_config.liveChatSequenceConfig`. That stored setting
  * overrides the code defaults, and the one copied from MPH still holds MPH's wording.
  * Only the sequence is touched; the interacted delay already stored is kept.

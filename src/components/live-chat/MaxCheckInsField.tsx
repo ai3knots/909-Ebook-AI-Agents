@@ -10,12 +10,12 @@ interface MaxCheckInsFieldProps {
   mutedText: string;
 }
 
-/** How many silence check-ins one chat may receive. */
+/** How many quiet spells per chat may start the post-interaction follow-ups. */
 export default function MaxCheckInsField({ value, onChange, inputCls, mutedText }: MaxCheckInsFieldProps) {
   return (
     <div>
       <label className={`block text-[11px] font-bold mb-1 ${mutedText}`}>
-        Maximum Check-Ins Per Chat
+        Quiet spells per chat (after-reply follow-ups)
       </label>
       <input
         type="number"
@@ -29,7 +29,7 @@ export default function MaxCheckInsField({ value, onChange, inputCls, mutedText 
         className={`w-24 px-3 py-1.5 rounded-xl border font-mono text-xs font-bold focus:outline-none ${inputCls}`}
       />
       <p className={`text-[10px] mt-1 ${mutedText}`}>
-        Default 5, 0 turns it off. The next one is sent only if the visitor replied to the previous one.
+        Default 5, 0 turns the after-reply follow-ups off. A new spell starts only after the visitor replied again.
       </p>
     </div>
   );

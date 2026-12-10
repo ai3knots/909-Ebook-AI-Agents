@@ -4,7 +4,8 @@ import LeadModel from '@/models/Lead';
 import { appendChatMessage } from '@/lib/chatLog';
 import { visitorRealtimeBus } from '@/lib/visitorRealtimeBus';
 import { isEmmaChannelEnabled } from '@/lib/emmaSettings';
-import { canSendSilenceCheckIn } from '@/lib/liveChatCheckInRules';
+import { canSendSilenceCheckIn, canStartFollowUpSeries } from '@/lib/liveChatCheckInRules';
+import type { FollowUpKind, FollowUpList } from '@/lib/liveChatFollowUpSteps';
 
 void LeadModel;
 
@@ -152,6 +153,56 @@ export async function isIdleMessageBlocked(params: {
   return step === 1 && !canSendSilenceCheckIn(chat?.messages || [], text, maxCheckIns);
 }
 
+export interface FollowUpRequest {
+  list: FollowUpList;
+  index: number;
+  stepId: string;
+  kind: FollowUpKind;
+}
+
+/** Reads the widget's `followUp` field; null for older widgets that send only `step`. */
+export function parseFollowUpRequest(raw: unknown): FollowUpRequest | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  if (r.list !== 'pre' && r.list !== 'post') return null;
+  const stepId = typeof r.stepId === 'string' ? r.stepId.trim().slice(0, 80) : '';
+  if (!stepId) return null;
+  return {
+    list: r.list,
+    index: typeof r.index === 'number' && r.index >= 0 ? Math.floor(r.index) : 0,
+    stepId,
+    kind: r.kind === 'contact_ask' ? 'contact_ask' : 'message',
+  };
+}
+
+/**
+ * Decides a follow-up from the step list:
+ *  - 'blocked': sales took over / the web bot is off, or a new quiet spell is over the cap;
+ *  - 'skipped': a contact ask while the lead is already saved (the next step may still go);
+ *  - null: send it.
+ */
+export async function resolveFollowUpGate(params: {
+  sessionId: string;
+  followUp: FollowUpRequest;
+  maxSeries?: number;
+}): Promise<'blocked' | 'skipped' | null> {
+  const { sessionId, followUp, maxSeries } = params;
+  await connectDB();
+  const [webBotOn, chat] = await Promise.all([
+    isEmmaChannelEnabled('web'),
+    ChatLogModel.findOne({ senderPsid: sessionId })
+      .sort({ updatedAt: -1 })
+      .select('agentEnabled leadId messages.role messages.mid')
+      .lean(),
+  ]);
+  if (!webBotOn || chat?.agentEnabled === false) return 'blocked';
+  if (followUp.list === 'post' && followUp.index === 0 && !canStartFollowUpSeries(chat?.messages || [], maxSeries)) {
+    return 'blocked';
+  }
+  if (followUp.kind === 'contact_ask' && chat?.leadId) return 'skipped';
+  return null;
+}
+
 /**
  * Idempotently persists sequential inactivity prompts (Step 1, 2, 3) with optional quick-reply options.
  */
@@ -161,6 +212,8 @@ export async function persistInactivityCheckMessage(params: {
   proactiveMessages?: Array<{ role?: string; content?: string; text?: string }>;
   options?: string[];
   step?: number;
+  /** Message id to store; set for follow-ups from the step list (caps and dedupe use it). */
+  mid?: string;
 }) {
   const { sessionId, checkText, proactiveMessages = [], options, step } = params;
   const trimmedText = checkText.trim();
@@ -212,7 +265,7 @@ export async function persistInactivityCheckMessage(params: {
     return null;
   }
 
-  const mid = step ? `inact_step_${step}_${Date.now()}` : `inact_${Date.now()}`;
+  const mid = params.mid || (step ? `inact_step_${step}_${Date.now()}` : `inact_${Date.now()}`);
   const inactivityChat = await appendChatMessage({
     senderPsid: sessionId,
     platform: 'web',

@@ -1,12 +1,15 @@
+import type { FollowUpDispatchResult } from './useInactivityEscalation';
+
 /**
- * Saves an idle nudge / silence check-in on the server.
- * Returns false only when the server refused it (sales takeover or check-in cap).
+ * Saves a follow-up nudge on the server.
+ * 'blocked': the server refused it (sales takeover, bot off, or the quiet-spell cap), stop the series.
+ * 'skipped': only this step was dropped (a contact ask when the contact is already on file).
  * A network failure still lets the visitor see the message.
  */
 export async function postIdleMessage(
   apiEndpoint: string,
   payload: Record<string, unknown>
-): Promise<boolean> {
+): Promise<FollowUpDispatchResult> {
   try {
     const res = await fetch(apiEndpoint, {
       method: 'POST',
@@ -14,9 +17,11 @@ export async function postIdleMessage(
       body: JSON.stringify({ type: 'inactivity_check', ...payload }),
     });
     const data = await res.json();
-    return data?.blocked !== true;
+    if (data?.blocked === true) return 'blocked';
+    if (data?.skipped === true) return 'skipped';
+    return 'sent';
   } catch (e) {
     console.warn('Idle sync err:', e);
-    return true;
+    return 'sent';
   }
 }
