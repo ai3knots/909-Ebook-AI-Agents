@@ -4,6 +4,7 @@ import { getSpecificPlanStandardPrice } from '../contactHooks';
 import { buildGhostwritingStateDirectives } from '../ghostwritingHelpers';
 import { buildAudiobookStateDirectives } from '../audiobookHelpers';
 import { buildMarketingStateDirectives } from '../marketingHelpers';
+import { isLeadOnlySession } from '../../sessionBrand';
 import { PLAN_PLATFORMS, PLATFORM_PLAN_MATCH_RULE, PLATFORM_REACH_QUESTION } from '@/lib/publishingPlans';
 
 function buildNextStepDownQuestion(plan: string): string {
@@ -158,6 +159,11 @@ export function buildFlowDirectives(opts: {
     !s.contactExplicitlyRefused &&
     !s.lastTurnDeclinedCall
   ) {
+    if (isLeadOnlySession()) {
+      return [
+        '- NAME ASK DIRECTIVE: You do not know the author\'s name yet and the chat is a few messages in. Answer what they said in one short sentence, then ask ONLY: "May I have your name to address you better?" Use exactly those words. Do not ask anything else in the same reply.',
+      ];
+    }
     return [
       '- NAME-FIRST OPENING DIRECTIVE: You do NOT know the author\'s name yet! Whether they clicked "Published Author", "First-Time Author", or greeted you, acknowledge their reply warmly in 1 brief sentence and ask ONLY for their name: "May I know your name so I know who I\'m chatting with?" STRICT BAN: Do NOT jump ahead to asking about genre, distribution, pages, phone numbers, or calls until you ask their name first!',
     ];

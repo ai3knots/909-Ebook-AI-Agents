@@ -15,6 +15,10 @@ import type { ContactTiming } from './contactTiming/judgeContactTiming';
 import { applyKnownFactsToTurns, type KnownFacts } from './knownFacts';
 import { isPlatformReachKnown } from './platformReach';
 import { isPriceWanted } from './contactTiming/priceWanted';
+import { isLeadOnlySession } from '../sessionBrand';
+
+/** Lead-only chats hold the name ask until the visitor has sent this many messages. */
+export const NAME_ASK_AFTER_VISITOR_MESSAGES = 3;
 
 export const SCHEDULING_TZ_REGEX =
   /\b(est|edt|eastern|cst|cdt|central|mst|mdt|mountain|pst|pdt|pacific|western|akst|hst|utc|gmt|pkt|et|ct|mt|pt)\b/i;
@@ -188,7 +192,10 @@ export function analyzeSessionState(
     facts?.publishedStatus
   );
 
-  const nameAskedByAI = AI_ASKED_NAME_REGEX.test(allAIText);
+  // Lead-only: no name ask in the first few turns. Treated as "handled" so no flow asks it early.
+  const nameAskDeferred =
+    isLeadOnlySession() && !explicitAuthorName && turns.humanTexts.length < NAME_ASK_AFTER_VISITOR_MESSAGES;
+  const nameAskedByAI = AI_ASKED_NAME_REGEX.test(allAIText) || nameAskDeferred;
   const editingCoverAskedByAI = /\b(editing|edited)\b[\s\S]{0,90}\b(cover|formatting)\b/i.test(allAIText);
   const userStatedGoals =
     turns.goalsAskedByAI &&
@@ -357,6 +364,7 @@ export function analyzeSessionState(
     userAskingToSeePlans: effectiveAskingToSeePlans,
     explicitAuthorName,
     nameAskedByAI,
+    nameAskDeferred,
     isFirstTimeAuthor: scope.isFirstTimeAuthor,
     userConfirmedAlreadyPublished: scope.userConfirmedAlreadyPublished,
     needsPublishedVsNewBookClarification: scope.needsPublishedVsNewBookClarification,

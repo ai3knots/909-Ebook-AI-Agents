@@ -25,10 +25,13 @@ function describeServiceTrack(s: SessionStateAnalysis): string {
   return 'PUBLISHING ONLY (Completed/in-progress manuscript — STRICT BAN on pitching Ghostwriting plans unless they ask "which services do you provide")';
 }
 
-function describeAuthorName(effectiveAuthorName: string | null, nameAskedByAI: boolean): string {
+function describeAuthorName(effectiveAuthorName: string | null, nameAskedByAI: boolean, nameAskDeferred = false): string {
   const firstName = formatFriendlyFirstName(effectiveAuthorName);
   if (firstName) {
     return `${firstName} (Full name on file: ${effectiveAuthorName} — STRICT BAN: NEVER ask for their name again! Address them by first name "${firstName}" ONLY, and use their name sparingly — at most once every 2 to 3 turns, NEVER in every single bubble!)`;
+  }
+  if (nameAskDeferred) {
+    return 'UNKNOWN (TOO EARLY TO ASK: do NOT ask for their name in this reply. Keep helping with their book; the name is asked a few messages into the chat.)';
   }
   if (nameAskedByAI) {
     return 'UNKNOWN — ALREADY ASKED ONCE (STRICT BAN: NEVER ask "May I know your name?" again during discovery! Move straight into helping with their book/service and ask for their name ONLY together with email & phone when capturing the lead!)';
@@ -131,7 +134,7 @@ export function buildStateHeaderLines(opts: {
     `- Active Consultant Name: ${resolvedAdvisorName}`,
     `- Active Service Track: ${describeServiceTrack(s)}`,
     `- Semantic Visitor Intent (LLM Evaluated): ${visitorIntent}`,
-    `- Known Author Name: ${describeAuthorName(effectiveAuthorName, s.nameAskedByAI)}`,
+    `- Known Author Name: ${describeAuthorName(effectiveAuthorName, s.nameAskedByAI, s.nameAskDeferred)}`,
     `- Author Offered Royalty-Split or Has No Money: ${visitorOfferedRoyaltyOrNoMoney ? 'YES (STRICT BAN on robotic question repetition! Explain model clearly & offer Kickstarter/payment plan help!)' : 'NO'}`,
     `- Book Discovery Complete: ${s.contactHookUnlocked ? 'YES' : 'NO (DO NOT ask for contact details or a call yet—talk about their book FIRST!)'}`,
     ...servicesOverviewLines,

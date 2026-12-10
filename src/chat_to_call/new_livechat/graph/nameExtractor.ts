@@ -28,6 +28,15 @@ export const NAME_STOP_WORDS = new Set([
   'hey',
   'book',
   'books',
+  'pages',
+  'page',
+  'words',
+  'novel',
+  'fiction',
+  'manuscript',
+  'draft',
+  'edited',
+  'formatted',
   'thanks',
   'thank',
   'you',
@@ -93,6 +102,9 @@ export function parseContextualAuthorName(userText: string): string | null {
     .replace(/^(?:i'?m|i am|it'?s|its|this is|this|my name is|call me|name\s*:\s*)\s+/i, '')
     .replace(/[.!?,]+$/g, '')
     .trim();
+
+  // A reply with digits ("about 200 pages") is book detail, not a name.
+  if (/\d/.test(stripped)) return null;
 
   const candidateParts = stripped.split(/\s+/).filter((w) => {
     const clean = w.replace(/\.$/, '');
