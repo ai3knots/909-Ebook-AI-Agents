@@ -60,7 +60,7 @@ export async function saveLiveChatSequenceAction(sequence: Partial<LiveChatSeque
   // /new-live-chat pages are public in proxy.ts, so this action checks the login itself.
   if (!(await getSessionUser())) return { success: false as const, error: 'Please sign in again.' };
   const res = await saveLiveChatSequenceConfig(sequence);
-  if (res.success) safeRevalidate(['/new-live-chat', '/new-live-chat/settings', '/chat-follow-ups']);
+  if (res.success) safeRevalidate(['/new-live-chat', '/new-live-chat/settings', '/live-stats']);
   return res;
 }
 

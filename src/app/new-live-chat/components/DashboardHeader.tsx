@@ -18,6 +18,7 @@ import {
 import { NewLiveChatRuntimeConfig } from '@/actions/newLiveChatHub.actions';
 import type { WidgetControllerConfig } from '@/lib/widgetControllerConfig';
 import WidgetModeSwitch from '@/components/widget/WidgetModeSwitch';
+import ChatFollowUpsSettingsButton from '@/components/live-chat/ChatFollowUpsSettingsButton';
 import { MainTabType, VisitorStats } from './types';
 
 interface DashboardHeaderProps {
@@ -130,6 +131,8 @@ export default function DashboardHeader({
             <span className="hidden sm:inline">Settings</span>
           </Link>
           )}
+          {/* Brands without the full settings page edit the chat opening and follow-ups here. */}
+          {!callTools && <ChatFollowUpsSettingsButton advisorName={runtimeConfig.advisorName} />}
 
           {/* Refresh */}
           <button

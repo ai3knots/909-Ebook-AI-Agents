@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { BarChart3, Bot, Radio, RefreshCw } from 'lucide-react';
+import ChatFollowUpsSettingsButton from '@/components/live-chat/ChatFollowUpsSettingsButton';
 
 interface LiveStatsHeaderProps {
   sseConnected: boolean;
@@ -89,6 +90,8 @@ export default function LiveStatsHeader({
           <Bot className="w-4 h-4 text-amber-600" />
           <span>Open Live Chat Hub</span>
         </Link>
+
+        <ChatFollowUpsSettingsButton />
 
         <button
           type="button"

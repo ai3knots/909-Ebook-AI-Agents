@@ -25,7 +25,6 @@ import {
   Bell,
   Radio,
   PhoneForwarded,
-  Timer,
 } from "lucide-react";
 import { DEFAULT_BRAND, getBrand } from "@/lib/brands";
 import { isNavLinkVisible, isRouteAllowedForBrand } from "@/lib/brands/dashboard";
@@ -162,7 +161,6 @@ export default function Sidebar({
     { href: "/notifications", label: "Notifications", icon: Bell },
     { href: "/lead-chats", label: "Live Chats", icon: MessageCircle },
     { href: "/new-live-chat", label: "New Live Chat", icon: Bot, isNew: true },
-    { href: "/chat-follow-ups", label: "Chat Follow-ups", icon: Timer, isNew: true },
     { href: "/live-visitors", label: "Live Visitors", icon: Radio, isNew: true },
     { href: "/live-stats", label: "Live Stats", icon: BarChart3, isNew: true },
     { href: "/batches", label: "Batches", icon: Layers },
